@@ -1,0 +1,8 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "github>OpusDNS/renovate-config"
+  ],
+  "forkProcessing": "enabled",
+  "description": "This repository is a fork. Renovate skips forks unless the fork opts in with forkProcessing. Renovate reads that opt-in only from renovate.json in the repository root, so this file must stay here."
+}
