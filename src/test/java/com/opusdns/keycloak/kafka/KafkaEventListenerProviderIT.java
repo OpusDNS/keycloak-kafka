@@ -33,7 +33,7 @@ class KafkaEventListenerProviderIT {
 	private static final String TOPIC = "keycloak-events";
 
 	@Container
-	private static final KafkaContainer KAFKA = new KafkaContainer(DockerImageName.parse("apache/kafka:4.3.1"));
+	private static final KafkaContainer KAFKA = new KafkaContainer(DockerImageName.parse("apache/kafka:4.4.0"));
 
 	@Test
 	void shouldProduceEventToRealBroker() {

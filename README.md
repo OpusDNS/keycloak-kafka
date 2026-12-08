@@ -22,8 +22,8 @@ Simple module for [Keycloak](https://www.keycloak.org/) to produce keycloak even
 
 | Component      | Supported         | Built & tested against |
 |----------------|-------------------|------------------------|
-| Keycloak       | `19.x` – `26.7.x` | `26.7.0`               |
-| Kafka broker   | `2.1.x` – `4.3.x` | client `4.3.1`         |
+| Keycloak       | `19.x` – `26.8.x` | `26.8.2`               |
+| Kafka broker   | `2.1.x` – `4.4.x` | client `4.4.0`         |
 | Java (runtime) | `17` or newer     | JDK `21`               |
 
 Why this range holds:
@@ -31,7 +31,7 @@ Why this range holds:
 - The artifact is compiled to **Java 17** bytecode, so it loads on any Keycloak server running Java 17+.
 - The Keycloak SPI is `provided` — supplied by the server at runtime, not bundled in the jar — and the
   APIs used (`EventListenerProviderFactory`, `Event`, `AdminEvent`, `Config.Scope`) are stable across the range.
-- The bundled Kafka client `4.3.1` talks to any broker `2.1` or newer ([KIP-896](https://cwiki.apache.org/confluence/display/KAFKA/KIP-896%3A+Remove+old+client+protocol+API+versions+in+Kafka+4.0)).
+- The bundled Kafka client `4.4.0` talks to any broker `2.1` or newer ([KIP-896](https://cwiki.apache.org/confluence/display/KAFKA/KIP-896%3A+Remove+old+client+protocol+API+versions+in+Kafka+4.0)).
 
 CI builds and runs the integration test against the **newest** versions (the *Built & tested against*
 column). The lower bound is verified to compile against Keycloak `19.0.3` / Kafka `3.3.2`; intermediate
