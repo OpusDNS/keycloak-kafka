@@ -32,7 +32,14 @@ mvn verify -Pquality
 mvn clean package -Dkeycloak.version=19.0.3 -Dkafka.version=3.3.2
 ```
 
-Releases: bump `<version>` in `pom.xml`, then `git tag vX.Y.Z && git push origin vX.Y.Z` — `.github/workflows/release.yml` builds and attaches the jar. Keep `keycloak.version` in `pom.xml` aligned with the Keycloak image in `Dockerfile`.
+Releases: `.github/workflows/release.yml` builds the jar and attaches it to the GitHub Release when a `v*` tag is pushed. Keep `keycloak.version` in `pom.xml` aligned with the Keycloak image in `Dockerfile`.
+
+**Bump `<version>` in `pom.xml` before you tag.** The workflow takes the jar name from the pom, not from the tag. A tag on a commit with the old version publishes the old jar name under the new release; this happened with the first `v1.6.3` tag, which shipped `keycloak-kafka-1.6.2-jar-with-dependencies.jar`. A dependency-bump PR does not change `<version>`, so a release needs its own PR (`release: X.Y.Z`) that sets it.
+
+1. Merge a PR that sets `<version>X.Y.Z</version>` in `pom.xml`.
+2. On the merge commit, check that the version matches: `git show HEAD:pom.xml | grep -m1 '<version>'`.
+3. Tag and push: `git tag vX.Y.Z && git push origin vX.Y.Z`.
+4. Check that the release asset is `keycloak-kafka-X.Y.Z-jar-with-dependencies.jar`: `gh release view vX.Y.Z --json assets -q '.assets[].name'`.
 
 ## Architecture
 
