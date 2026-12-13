@@ -31,7 +31,7 @@ jobs:
       # The self-hosted runners have no Maven; setup-java installs only the JDK.
       uses: stCarolas/setup-maven@v5.1
       with:
-        maven-version: 3.10.2
+        maven-version: 3.10.3
     # `verify` runs the Testcontainers integration test too; GitHub-hosted runners provide Docker.
     - name: Build and test with Maven
       run: mvn -B verify --file pom.xml
