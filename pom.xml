@@ -17,7 +17,7 @@
 		<jboss-logging.version>3.6.3.Final</jboss-logging.version>
 		<!-- Keep aligned with the jackson-databind version keycloak-core pulls in
 		     (mvn dependency:tree -Dincludes=com.fasterxml.jackson.core). -->
-		<jackson.version>2.21.7</jackson.version>
+		<jackson.version>2.23.1</jackson.version>
 
 		<junit.version>6.1.3</junit.version>
 		<testcontainers.version>2.0.5</testcontainers.version>
