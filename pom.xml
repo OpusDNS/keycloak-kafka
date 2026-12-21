@@ -12,7 +12,7 @@
 		     (Keycloak 19/21 commonly run on 17), while still building fine on JDK 21. -->
 		<maven.compiler.release>17</maven.compiler.release>
 
-		<keycloak.version>26.8.2</keycloak.version>
+		<keycloak.version>26.8.4</keycloak.version>
 		<kafka.version>4.4.0</kafka.version>
 		<jboss-logging.version>3.6.3.Final</jboss-logging.version>
 		<!-- Keep aligned with the jackson-databind version keycloak-core pulls in
